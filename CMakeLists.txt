@@ -31,6 +31,7 @@ add_executable(
         CoffeeBrains main.cpp
         src/core/logging.cpp
         src/core/math.cpp
+        src/core/transform.h
 )
 
 include(FetchContent)
