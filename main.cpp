@@ -4,6 +4,7 @@
 #include "src/core/logging.h"
 #include "src/core/math.h"
 #include "src/core/transform.h"
+#include "src/core/window.h"
 
 
 int main(int argc, char *argv[]) {
@@ -36,6 +37,23 @@ int main(int argc, char *argv[]) {
     CoffeeBrainsEngine::Math::Mat4 localTransform = transform.GetLocalTransform();
     // TODO: add a specific validation
     spdlog::info("Transform test: Local transform matrix calculated successfully.");
+
+    // Window Test
+
+    // TODO: see how this is implemented
+    // CoffeeBrainsEngine::Logging::Init();
+
+    CoffeeBrainsEngine::Window::Window window(CoffeeBrainsEngine::Window::WindowProps("Engine Test v0.1", 1280, 720));
+
+    // Game Loop
+    while (!window.ShouldClose()) {
+        // 1. Render Commands Here
+        glClearColor(0.1f, 0.1f, 0.1f, 1.0f);
+        glClear(GL_COLOR_BUFFER_BIT);
+
+        // 2. Update Commands Here (Swap Buffers and Poll Events)
+        window.OnUpdate();
+    }
 
     return 0;
 }
